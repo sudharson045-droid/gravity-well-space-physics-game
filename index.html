@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GRAVITY WELL – 2D Space Physics Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Ambient Animated Starfield Backdrop for Menu Screens -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- ================= MAIN MENU ================= -->
+    <section id="main-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-container glass-panel">
+        <div class="logo-emblem" aria-hidden="true">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="core-planet"></div>
+          <div class="orbiting-ship"></div>
+        </div>
+
+        <h1 class="game-title">GRAVITY WELL</h1>
+        <p class="game-subtitle">Explore Gravity. Control Space. Reach Your Destination.</p>
+
+        <p class="game-intro">
+          Pilot your spacecraft across deep space using real Newtonian gravity.
+          Aim your launch, bend your trajectory around massive planets, dodge asteroids,
+          escape a black hole's event horizon, and reach the destination portal safely.
+        </p>
+
+        <div class="menu-stats-bar" id="menu-stats-bar">
+          <div class="stat-chip">
+            <span class="stat-label">Best Total Score</span>
+            <span class="stat-value" id="menu-high-score">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Levels Completed</span>
+            <span class="stat-value" id="menu-levels-completed">0 / 3</span>
+          </div>
+        </div>
+
+        <nav class="menu-buttons" aria-label="Main Navigation">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-icon">&#9654;</span> Play Game
+          </button>
+          <button id="btn-how-to-play" class="btn btn-secondary">
+            <span class="btn-icon">&#9432;</span> How to Play
+          </button>
+          <button id="btn-physics" class="btn btn-secondary">
+            <span class="btn-icon">&#9883;</span> Physics Concepts
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary">
+            <span class="btn-icon">&#9733;</span> Level Selection
+          </button>
+          <div class="audio-menu-row">
+            <button id="btn-sound-toggle" class="btn btn-outline">
+              <span class="btn-icon">&#128266;</span> Sound: <span id="menu-sound-state">On</span>
+            </button>
+            <button id="btn-music-toggle" class="btn btn-outline">
+              <span class="btn-icon">&#9835;</span> Music: <span id="menu-music-state">On</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= LEVEL SELECTION ================= -->
+    <section id="level-select-screen" class="screen" aria-label="Level Selection">
+      <div class="panel-container glass-panel">
+        <header class="section-header">
+          <div>
+            <h2 class="section-title">Level Selection</h2>
+            <p class="section-subtitle">Complete each sector to unlock the next gravitational challenge.</p>
+          </div>
+          <button class="btn btn-outline btn-back" data-target="main">&#8592; Main Menu</button>
+        </header>
+
+        <div id="level-cards-grid" class="level-cards-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO PLAY ================= -->
+    <section id="how-to-play-screen" class="screen" aria-label="How to Play">
+      <div class="panel-container glass-panel">
+        <header class="section-header">
+          <div>
+            <h2 class="section-title">How to Play</h2>
+            <p class="section-subtitle">Master slingshot launches and gravitational assists.</p>
+          </div>
+          <button class="btn btn-outline btn-back" data-target="main">&#8592; Main Menu</button>
+        </header>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>1. Aim &amp; Launch (Slingshot)</h3>
+            <p>
+              <strong>Desktop:</strong> Click and drag backward from anywhere on the space canvas to set your launch direction and power. Release the mouse button to fire thrusters.
+            </p>
+            <p>
+              <strong>Mobile / Touch:</strong> Touch and drag backward to aim, watch the dotted trajectory preview, and lift your finger to launch.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h3>2. Read the Trajectory &amp; Fields</h3>
+            <p>
+              The <strong>dotted prediction line</strong> calculates Newton's gravitational pull before you launch.
+              Glowing rings and inward arrows around planets show the strength and direction of their gravitational fields.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h3>3. Win &amp; Lose Conditions</h3>
+            <ul>
+              <li><strong>Win:</strong> Guide your spaceship safely into the glowing cyan destination portal.</li>
+              <li><strong>Lose Attempt:</strong> Crashing into a planet, hitting an asteroid, entering a black hole's red danger zone, or flying out of bounds.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>4. Controls &amp; Scoring</h3>
+            <ul>
+              <li><strong>Spacebar:</strong> Pause or resume gameplay</li>
+              <li><strong>R Key:</strong> Restart the current level</li>
+              <li><strong>Escape Key:</strong> Open or close the pause menu</li>
+              <li><strong>Scoring:</strong> Earn higher scores by completing levels in fewer attempts with clean, accurate trajectories.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHYSICS CONCEPTS ================= -->
+    <section id="physics-screen" class="screen" aria-label="Physics Concepts">
+      <div class="panel-container glass-panel">
+        <header class="section-header">
+          <div>
+            <h2 class="section-title">Physics Concepts</h2>
+            <p class="section-subtitle">The real astrophysics powering GRAVITY WELL.</p>
+          </div>
+          <button class="btn btn-outline btn-back" data-target="main">&#8592; Main Menu</button>
+        </header>
+
+        <div class="physics-grid">
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="52" cy="45" r="18" fill="#3a86ff" opacity="0.9" />
+                <circle cx="132" cy="45" r="9" fill="#00f0ff" />
+                <line x1="74" y1="45" x2="117" y2="45" stroke="#00f0ff" stroke-width="2" stroke-dasharray="4 3" />
+                <polygon points="82,40 72,45 82,50" fill="#00f0ff" />
+                <polygon points="111,40 121,45 111,50" fill="#00f0ff" />
+              </svg>
+            </div>
+            <h3>1. Gravity</h3>
+            <p class="concept-def">Gravity is the force that attracts objects toward each other.</p>
+            <p class="concept-example"><strong>In the game:</strong> Every planet pulls your spaceship inward, curving its flight path even without engine thrust.</p>
+          </article>
+
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="55" cy="45" r="22" fill="#7209b7" opacity="0.85" />
+                <text x="55" y="49" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">m₁</text>
+                <circle cx="135" cy="45" r="10" fill="#00f0ff" />
+                <text x="135" y="49" text-anchor="middle" fill="#050814" font-size="10" font-weight="bold">m₂</text>
+                <line x1="79" y1="62" x2="123" y2="62" stroke="#b5c7ff" stroke-width="1.5" />
+                <text x="101" y="76" text-anchor="middle" fill="#00f0ff" font-size="11">F = G(m₁m₂)/r²</text>
+              </svg>
+            </div>
+            <h3>2. Newton's Law of Universal Gravitation</h3>
+            <p class="concept-def">Every object attracts every other object through gravitational force.</p>
+            <p class="concept-example"><strong>In the game:</strong> Heavier planets (higher mass) exert stronger pull, and getting closer (smaller distance <em>r</em>) sharply increases attraction.</p>
+          </article>
+
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="90" cy="45" r="15" fill="#3a86ff" />
+                <ellipse cx="90" cy="45" rx="58" ry="30" fill="none" stroke="#00f0ff" stroke-width="1.8" stroke-dasharray="5 4" />
+                <polygon points="145,40 151,47 141,49" fill="#00f0ff" />
+              </svg>
+            </div>
+            <h3>3. Orbital Motion</h3>
+            <p class="concept-def">An object can move around another object because of gravitational attraction and its velocity.</p>
+            <p class="concept-example"><strong>In the game:</strong> In Level 2, launching sideways at the right speed lets you curve smoothly around planets instead of crashing.</p>
+          </article>
+
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="90" cy="45" r="38" fill="none" stroke="#9d4edd" stroke-opacity="0.35" stroke-width="1.5" />
+                <circle cx="90" cy="45" r="26" fill="none" stroke="#9d4edd" stroke-opacity="0.6" stroke-width="1.5" />
+                <circle cx="90" cy="45" r="13" fill="#9d4edd" />
+                <line x1="42" y1="45" x2="62" y2="45" stroke="#00f0ff" stroke-width="2" />
+                <line x1="138" y1="45" x2="118" y2="45" stroke="#00f0ff" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>4. Gravitational Field</h3>
+            <p class="concept-def">The region around an object where gravitational force can act.</p>
+            <p class="concept-example"><strong>In the game:</strong> Glowing rings and inward arrows mark each celestial body's gravitational field; overlapping fields combine their pull.</p>
+          </article>
+
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="90" cy="45" r="32" fill="none" stroke="#ff3366" stroke-width="1.8" stroke-dasharray="4 3" />
+                <circle cx="90" cy="45" r="21" fill="none" stroke="#9d4edd" stroke-width="3" opacity="0.7" />
+                <circle cx="90" cy="45" r="13" fill="#020308" stroke="#ff3366" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>5. Black Hole</h3>
+            <p class="concept-def">An extremely dense astronomical object with a gravitational field from which light cannot escape beyond its event horizon.</p>
+            <p class="concept-example"><strong>In the game:</strong> Level 3's central black hole pulls strongly—entering its red danger zone captures your ship instantly.</p>
+          </article>
+
+          <article class="physics-card">
+            <div class="physics-diagram" aria-hidden="true">
+              <svg viewBox="0 0 180 90">
+                <circle cx="65" cy="58" r="14" fill="#ff3366" opacity="0.85" />
+                <path d="M 22 65 Q 68 18 156 20" fill="none" stroke="#00f0ff" stroke-width="2.2" stroke-dasharray="5 3" />
+                <polygon points="154,15 164,20 154,25" fill="#00f0ff" />
+              </svg>
+            </div>
+            <h3>6. Escape Trajectory</h3>
+            <p class="concept-def">The path an object follows to move away from a gravitational body.</p>
+            <p class="concept-example"><strong>In the game:</strong> Combine sufficient launch speed with planetary gravity assists to sling clear of the black hole toward the portal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAMEPLAY SCREEN ================= -->
+    <section id="game-screen" class="screen" aria-label="Gameplay">
+      <!-- TOP HUD -->
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-title">GRAVITY WELL</span>
+          <span class="hud-level-badge" id="hud-level-name">Level 1: Gravity Basics</span>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-metric">
+            <span class="metric-label">Score</span>
+            <span class="metric-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">Best</span>
+            <span class="metric-value" id="hud-best-score">0</span>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">Attempts Left</span>
+            <span class="metric-value" id="hud-attempts">8 / 8</span>
+          </div>
+        </div>
+
+        <div class="hud-quick-audio">
+          <button id="hud-btn-sound" class="icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">&#128266;</button>
+          <button id="hud-btn-music" class="icon-btn" title="Toggle Music" aria-label="Toggle Music">&#9835;</button>
+        </div>
+      </header>
+
+      <!-- GAMEPLAY CANVAS AREA -->
+      <main class="canvas-stage" id="canvas-stage">
+        <canvas id="game-canvas" width="1200" height="700"></canvas>
+
+        <!-- Transient Status Banner -->
+        <div id="flight-toast" class="flight-toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="pause-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+          <div class="modal-card glass-panel">
+            <h2 class="modal-title">GAME PAUSED</h2>
+            <p class="modal-subtitle" id="pause-level-label">Level 1 – Gravity Basics</p>
+            <div class="modal-actions">
+              <button id="btn-resume" class="btn btn-primary">Resume Game</button>
+              <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
+              <div class="audio-menu-row">
+                <button id="btn-pause-sound" class="btn btn-outline">Sound: <span id="pause-sound-state">On</span></button>
+                <button id="btn-pause-music" class="btn btn-outline">Music: <span id="pause-music-state">On</span></button>
+              </div>
+              <button id="btn-pause-levels" class="btn btn-outline">Level Selection</button>
+              <button id="btn-pause-menu" class="btn btn-outline">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL COMPLETED OVERLAY -->
+        <div id="level-complete-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Level Completed">
+          <div class="modal-card glass-panel complete-card">
+            <div class="badge-glow">&#10004; SECTOR CLEARED</div>
+            <h2 class="modal-title" id="complete-heading">LEVEL 1 COMPLETED!</h2>
+            <p class="physics-insight" id="complete-explanation"></p>
+
+            <div class="score-breakdown" id="complete-score-breakdown">
+              <div class="score-row"><span>Level Base Score</span><strong id="bd-base">0</strong></div>
+              <div class="score-row"><span>Attempts Remaining Bonus</span><strong id="bd-attempts">0</strong></div>
+              <div class="score-row"><span>Accuracy &amp; Navigation Bonus</span><strong id="bd-accuracy">0</strong></div>
+              <div class="score-row total"><span>Level Score</span><strong id="bd-total">0</strong></div>
+            </div>
+
+            <div class="modal-actions horizontal">
+              <button id="btn-next-level" class="btn btn-primary">Next Level &#8594;</button>
+              <button id="btn-complete-replay" class="btn btn-secondary">Replay</button>
+              <button id="btn-complete-menu" class="btn btn-outline">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL FAILED / OUT OF ATTEMPTS OVERLAY -->
+        <div id="level-failed-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Out of Attempts">
+          <div class="modal-card glass-panel danger-card">
+            <div class="badge-danger">MISSION FAILED</div>
+            <h2 class="modal-title">OUT OF ATTEMPTS</h2>
+            <p class="modal-subtitle" id="failed-reason">Your spacecraft ran out of launch attempts in this sector.</p>
+            <div class="modal-actions horizontal">
+              <button id="btn-failed-retry" class="btn btn-primary">Retry Level</button>
+              <button id="btn-failed-menu" class="btn btn-outline">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FINAL GAME COMPLETED OVERLAY -->
+        <div id="game-complete-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Completed">
+          <div class="modal-card glass-panel victory-card">
+            <div class="badge-victory">&#9733; MISSION ACCOMPLISHED &#9733;</div>
+            <h2 class="modal-title">CONGRATULATIONS! YOU HAVE COMPLETED GRAVITY WELL!</h2>
+            <p class="modal-subtitle">You mastered gravitational attraction, orbital trajectories, and black hole escape physics.</p>
+
+            <div class="score-breakdown">
+              <div class="score-row"><span>Total Score</span><strong id="final-total-score">0</strong></div>
+              <div class="score-row"><span>Total Attempts Used</span><strong id="final-total-attempts">0</strong></div>
+              <div class="score-row"><span>Levels Completed</span><strong id="final-levels-completed">3 / 3</strong></div>
+              <div class="score-row total"><span>Final Achievement</span><strong id="final-achievement">Cosmic Navigator</strong></div>
+            </div>
+
+            <div class="modal-actions horizontal">
+              <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+              <button id="btn-victory-menu" class="btn btn-outline">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- BOTTOM HUD -->
+      <footer class="hud-bottom">
+        <div class="hud-instructions" id="hud-instructions">
+          Drag &amp; release to aim and launch &bull; <strong>Space:</strong> Pause &bull; <strong>R:</strong> Restart
+        </div>
+
+        <div class="power-widget">
+          <span class="power-label">Launch Power</span>
+          <div class="power-track">
+            <div class="power-fill" id="power-fill"></div>
+          </div>
+          <span class="power-value" id="power-value">0%</span>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-hud-restart" class="btn btn-sm btn-secondary">Restart</button>
+          <button id="btn-hud-pause" class="btn btn-sm btn-secondary">Pause</button>
+          <button id="btn-hud-menu" class="btn btn-sm btn-outline">Main Menu</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="physics.js"></script>
+  <script src="levels.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
