@@ -50,8 +50,5 @@ gravity-well-space-physics-game/
 ## Project Category
 Physics | Educational Gaming | 2D Space Simulation
 
-## Author
-Sudharson S
-
 ## Purpose
 This project demonstrates physics concepts through an interactive gaming experience, combining education and entertainment.
